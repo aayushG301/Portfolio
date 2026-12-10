@@ -1,0 +1,75 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--nav-h) var(--pad-x) 0;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  will-change: transform;
+}
+.hello,
+.welcome {
+  display: block;
+  font-size: clamp(64px, 14vw, 220px);
+}
+.welcome {
+  color: transparent;
+  -webkit-text-stroke: 2px hsl(var(--hue) 100% 78%);
+}
+.sub {
+  margin-top: clamp(14px, 2vw, 28px);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(16px, 1.7vw, 26px);
+  letter-spacing: 0;
+  color: var(--text-dim);
+}
+.hint {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+  animation: hintIn 1s 1.6s backwards;
+}
+.hintLine {
+  position: relative;
+  width: 46px;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.hintLine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateX(-100%);
+  animation: sweep 2.2s var(--ease-out) infinite;
+}
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes hintIn {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hintLine::after {
+    animation: none;
+  }
+}

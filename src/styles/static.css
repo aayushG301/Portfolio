@@ -1,0 +1,63 @@
+/*
+ * Fallback layout for visitors who prefer reduced motion: no pinning, no hand, no pen.
+ * Every scene becomes an ordinary full-height section and all content is simply visible.
+ */
+[data-static] [data-world],
+[data-static] [data-camera],
+[data-static] [data-shaker] {
+  position: static !important;
+  width: 100% !important;
+  display: block !important;
+  transform: none !important;
+}
+[data-static] [data-room] {
+  display: block !important;
+  height: auto !important;
+}
+[data-static] [data-scene] {
+  position: relative !important;
+  inset: auto !important;
+  min-height: 100vh;
+  visibility: visible !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  transform: none !important;
+}
+[data-static] [data-carriage] {
+  position: relative !important;
+  inset: auto !important;
+  min-height: 100vh;
+  transform: none !important;
+}
+[data-static] [data-identity-panel] {
+  position: relative !important;
+  inset: auto !important;
+  min-height: 100vh;
+}
+[data-static] [data-hand-wrap],
+[data-static] [data-pen],
+[data-static] [data-curve-svg],
+[data-static] [data-backdrop],
+[data-static] [data-scroll-hint] {
+  display: none !important;
+}
+[data-static] [data-scene='skills'] {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 20px;
+  padding: calc(var(--nav-h) + 24px) var(--pad-x) 48px;
+}
+[data-static] [data-skills-head] {
+  position: static !important;
+  width: 100%;
+}
+[data-static] [data-skill-card] {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+}
+[data-static] [data-scene='contact'] {
+  background: linear-gradient(180deg, var(--bg-1), var(--bg-0));
+}

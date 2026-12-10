@@ -1,0 +1,61 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, hsl(var(--hue, 218) 70% 14% / 0.9), transparent 70%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0));
+}
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 170%;
+  height: 100%;
+  will-change: transform;
+}
+.far {
+  background:
+    radial-gradient(38% 46% at 18% 38%, hsl(var(--hue, 218) 100% 62% / 0.16), transparent 70%),
+    radial-gradient(30% 40% at 70% 66%, hsl(calc(var(--hue, 218) + 40) 100% 62% / 0.12), transparent 70%),
+    radial-gradient(rgba(190, 210, 255, 0.16) 1px, transparent 1.2px);
+  background-size: auto, auto, 46px 46px;
+}
+.floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 78%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(160, 185, 255, 0.28) 20%, rgba(160, 185, 255, 0.28) 80%, transparent);
+}
+.floor::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22vh;
+  background: linear-gradient(180deg, rgba(120, 160, 255, 0.07), transparent);
+}
+.seam {
+  position: absolute;
+  top: 0;
+  bottom: 22%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(160, 185, 255, 0.12), transparent);
+}
+.glyph {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 3vw, 44px);
+  color: rgba(150, 180, 255, 0.1);
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.65));
+  pointer-events: none;
+}

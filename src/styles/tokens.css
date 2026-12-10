@@ -1,0 +1,22 @@
+:root {
+  --bg-0: #03050c;
+  --bg-1: #060a1a;
+  --bg-2: #0a1330;
+  --text: #e9eeff;
+  --text-dim: #a3aecd;
+  --text-faint: #66729a;
+  --line: rgba(160, 185, 255, 0.14);
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));
+
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --nav-h: 68px;
+  --pad-x: clamp(20px, 6vw, 96px);
+  --radius: 18px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Fallback accent for UI that lives outside the stage (navbar, progress bar). */
+  --accent-static: #8fb4ff;
+}

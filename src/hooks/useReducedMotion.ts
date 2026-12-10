@@ -1,20 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
-/** Every animated component checks this before moving anything. */
-export function usePrefersReducedMotion() {
-  const [prefers, setPrefers] = useState(false);
+const QUERY = '(prefers-reduced-motion: reduce)';
+
+export function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(() => window.matchMedia(QUERY).matches);
 
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    setPrefers(query.matches);
-
-    const onChange = () => setPrefers(query.matches);
-
-    query.addEventListener("change", onChange);
-
-    return () => query.removeEventListener("change", onChange);
+    const media = window.matchMedia(QUERY);
+    const onChange = () => setReduced(media.matches);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
   }, []);
 
-  return prefers;
+  return reduced;
 }

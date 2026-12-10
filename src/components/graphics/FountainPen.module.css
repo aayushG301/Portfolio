@@ -1,0 +1,14 @@
+/* 72 x 312 box. The nib tip is at (36px, 310px), which is the origin GSAP rotates around. */
+.pen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 312px;
+  margin-left: -36px;
+  margin-top: -310px;
+  transform-origin: 36px 310px;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5));
+  will-change: transform;
+}

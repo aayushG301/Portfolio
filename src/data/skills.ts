@@ -1,29 +1,17 @@
-import type { SkillGroup } from "@/types";
-
+import type { SkillGroup } from '@/types/content';
 
 export const skills: SkillGroup[] = [
+  { title: 'Languages', items: ['Java', 'JavaScript', 'SQL', 'C'] },
   {
-    category: "Languages",
-    items: ["Java", "JavaScript", "SQL", "C"],
+    title: 'Frontend',
+    items: ['React.js', 'Next.js', 'HTML5', 'CSS3', 'Responsive Design', 'Reusable components'],
   },
   {
-    category: "Frontend",
-    items: ["React", "HTML5", "CSS3", "Tailwind CSS", "Vite", "Responsive Design"],
+    title: 'Backend & Data',
+    items: ['Node.js', 'Express.js', 'PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'GraphQL', 'REST APIs'],
   },
   {
-    category: "Backend",
-    items: ["Node.js", "Express.js", "REST API Design", "JWT Auth", "Role-Based Authorization"],
-  },
-  {
-    category: "Databases",
-    items: ["MongoDB", "MySQL", "Redis", "PostgreSQL"],
-  },
-  {
-    category: "Tools & DevOps",
-    items: ["Git", "GitHub", "Docker", "GitHub Actions", "npm"],
-  },
-  {
-    category: "Core CS",
-    items: ["Data Structures", "Algorithms", "OOP", "Time & Space Complexity", "Operating Systems", "Computer Networks", "Database Management Systems"],
+    title: 'Tools & DevOps',
+    items: ['Git', 'GitHub', 'Docker', 'GitHub Actions', 'CI/CD', 'AWS', 'Vite', 'JWT Auth'],
   },
 ];

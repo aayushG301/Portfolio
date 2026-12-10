@@ -1,0 +1,22 @@
+.svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.guide,
+.line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.guide {
+  stroke: rgba(160, 185, 255, 0.1);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 9;
+}
+.line {
+  stroke: url(#curveStroke);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(110, 160, 255, 0.55));
+}

@@ -1,0 +1,94 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.carriage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  will-change: transform;
+}
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding: var(--nav-h) var(--pad-x) 0;
+}
+.name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(54px, 9.5vw, 150px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.nameLine {
+  display: block;
+}
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: clamp(16px, 2.4vw, 32px);
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.5vw, 22px);
+  color: var(--accent);
+}
+.tagline {
+  margin-top: clamp(14px, 2vw, 26px);
+  max-width: 34ch;
+  font-size: clamp(17px, 1.7vw, 26px);
+  line-height: 1.35;
+}
+.summary {
+  margin-top: 14px;
+  max-width: 62ch;
+  color: var(--text-dim);
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(18px, 2vw, 28px);
+}
+.sideTitle {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+.school {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.2;
+}
+.degree {
+  color: var(--text);
+}
+.meta {
+  margin-bottom: 8px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+@media (max-width: 860px) {
+  .panel {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 18px;
+  }
+  .summary {
+    display: none;
+  }
+  .name {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 0.25em;
+    font-size: clamp(44px, 14vw, 90px);
+  }
+}
