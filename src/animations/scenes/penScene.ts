@@ -69,7 +69,7 @@ export const buildPenScene: SceneBuilder = ({ stage, q, onRefresh }) => {
   const end = INTRO + DURATION.pen;
   timeline.to(
     pen,
-    { x: '+=150', y: '-=210', rotation: '+=18', autoAlpha: 0, duration: 0.7, ease: 'power2.in' },
+    { x: '+=80', y: '-=110', rotation: '+=16', autoAlpha: 0, duration: 0.7, ease: 'power2.in' },
     end + 0.05,
   );
   timeline.to({}, { duration: DURATION.skillsHold }, end + 0.75);

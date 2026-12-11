@@ -1,5 +1,6 @@
 import { forwardRef } from 'react';
 import { RoomBackdrop } from '@/components/graphics/RoomBackdrop';
+import { ShatterLayer } from '@/components/graphics/ShatterLayer';
 import { IntroScene } from '@/scenes/IntroScene';
 import { IdentityScene } from '@/scenes/IdentityScene';
 import { SkillsScene } from '@/scenes/SkillsScene';
@@ -22,6 +23,7 @@ interface Props {
  *   camera   what the room-shift zooms
  *   world    200% wide strip that pans left
  *   room     one screen wide each; scenes live inside
+ *   shatter  glass layer above everything, used by the final transition
  */
 export const Stage = forwardRef<HTMLDivElement, Props>(function Stage({ size, reduced }, ref) {
   return (
@@ -42,6 +44,7 @@ export const Stage = forwardRef<HTMLDivElement, Props>(function Stage({ size, re
             </div>
           </div>
         </div>
+        <ShatterLayer size={size} />
       </div>
     </div>
   );

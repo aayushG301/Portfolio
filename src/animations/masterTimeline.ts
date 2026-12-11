@@ -10,7 +10,7 @@ import { buildRoomShift } from './scenes/roomShift';
 import { buildProjectsScene } from './scenes/projectsScene';
 import { buildShakeFall } from './scenes/shakeFall';
 import { buildHighlightsScene } from './scenes/highlightsScene';
-import { buildContactScene } from './scenes/contactScene';
+import { buildShatterScene } from './scenes/shatterScene';
 
 export interface MasterOptions {
   onActive: (id: SceneId) => void;
@@ -70,7 +70,7 @@ export function buildMasterTimeline(stage: HTMLElement, options: MasterOptions):
   place(buildProjectsScene, shift + 1.6);
   const shake = place(buildShakeFall);
   place(buildHighlightsScene, shake + DURATION.shake + 0.9);
-  place(buildContactScene);
+  place(buildShatterScene);
 
   let active: SceneId = 'home';
   const scrollTrigger = ScrollTrigger.create({

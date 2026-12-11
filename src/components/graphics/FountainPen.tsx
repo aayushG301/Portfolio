@@ -1,6 +1,6 @@
 import s from './FountainPen.module.css';
 
-/** Upright fountain pen. The nib tip is the element's transform origin, so it sits exactly on the line. */
+/** Slim upright fountain pen, about the size of its own cap. The nib tip is the element's transform origin, so it sits exactly on the line. */
 export function FountainPen() {
   return (
     <div className={s.pen} data-pen aria-hidden="true">
@@ -17,16 +17,16 @@ export function FountainPen() {
             <stop offset="1" stopColor="#a8873c" />
           </linearGradient>
         </defs>
-        <rect x="44" y="12" width="4" height="52" rx="2" fill="url(#penGold)" />
+        <rect x="40" y="12" width="3.6" height="50" rx="1.8" fill="url(#penGold)" />
         <path
-          d="M18 0H42A4 4 0 0 1 46 4V150L38 190H22L14 150V4A4 4 0 0 1 18 0Z"
+          d="M22 0H38A3 3 0 0 1 41 3V150L36 190H24L19 150V3A3 3 0 0 1 22 0Z"
           fill="url(#penBody)"
         />
-        <rect x="14" y="146" width="32" height="7" rx="2" fill="url(#penGold)" />
-        <path d="M22 190H38L36 215L30 258L24 215Z" fill="url(#penGold)" />
+        <rect x="19" y="146" width="22" height="6" rx="2" fill="url(#penGold)" />
+        <path d="M24 190H36L34.5 215L30 258L25.5 215Z" fill="url(#penGold)" />
         <path d="M30 226V258" stroke="#3a2c0a" strokeWidth="1.2" strokeLinecap="round" />
         <circle cx="30" cy="222" r="2.4" fill="#3a2c0a" />
-        <path d="M19 10V140" stroke="rgba(255,255,255,0.22)" strokeWidth="2" strokeLinecap="round" />
+        <path d="M24 10V140" stroke="rgba(255,255,255,0.25)" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     </div>
   );

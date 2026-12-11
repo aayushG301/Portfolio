@@ -1,7 +1,11 @@
-.scene {
+.wrapper {
   position: absolute;
   inset: 0;
   visibility: hidden;
+}
+.layout {
+  position: absolute;
+  inset: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-content: center;
@@ -40,7 +44,7 @@
   background: var(--accent);
 }
 @media (max-width: 860px) {
-  .scene {
+  .layout {
     grid-template-columns: 1fr;
     gap: 12px;
   }

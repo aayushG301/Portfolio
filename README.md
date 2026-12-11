@@ -5,11 +5,11 @@ A scroll-driven portfolio built with **React + TypeScript + Vite**, animated wit
 The story, in order:
 
 1. **Hello, Welcome** fills the screen.
-2. A giant glove sweeps in, pushes the text off the right edge and drags the **About** panel in behind it.
-3. A fountain pen draws a sleek curve; **Skills** cards appear as the nib passes them.
+2. An upright glove (four fingers, one-finger-thick thumb) sweeps in, pushes the text off the right edge and drags the **About** panel in behind it.
+3. A slim, cap-sized fountain pen draws a sleek curve; **Skills** cards appear as the nib passes them.
 4. The camera pans across the room to **Projects**.
 5. The screen shakes and every project tumbles out of frame; **Highlights** settle in.
-6. A circular iris opens onto **Contact**.
+6. The highlights are hit like a pane of glass: cracks spread from the impact, the glass shatters into shards that fly out and fall, and **Contact** comes out from behind them.
 
 Every animation is *scrubbed*: it is a pure function of scroll position. Stop scrolling halfway and the hand, pen and camera stop at exactly that frame. Nothing is triggered by a tiny scroll.
 
@@ -50,15 +50,15 @@ src/
   scenes/                  one React component (+ CSS module) per scene
   components/
     layout/                Stage, Navbar, SceneDots, ScrollProgress
-    graphics/              GloveHand, FountainPen, CurveLine, RoomBackdrop
+    graphics/              GloveHand, FountainPen, CurveLine, RoomBackdrop, ShatterLayer
     ui/                    SplitText, Chip, ChipList
   animations/
     masterTimeline.ts      the order of the story (start here)
     entrance.ts            first-load text animation
-    scenes/                one timeline per scene (hand, pen, room shift, shake/fall…)
+    scenes/                one timeline per scene (hand, pen, room shift, shake/fall, shatter…)
     helpers/               proxy tween, path maths, small DOM utilities
   hooks/                   smooth scroll, timeline lifecycle, viewport size, reduced motion
-  lib/                     gsap setup, tuning constants, curve geometry
+  lib/                     gsap setup, tuning constants, curve and shatter geometry
   styles/                  tokens, base reset, reduced-motion layout
 ```
 
@@ -66,11 +66,13 @@ Rule of thumb: **a scene's look lives in `scenes/`, its motion lives in `animati
 
 ## Common changes
 
-- **Slower or faster scroll story:** `SCROLL_UNIT_VH` in `src/lib/constants.ts`.
+- **Scroll feel:** `src/lib/constants.ts`. `SCROLL_UNIT_VH` is how much scrolling each beat costs (lower = faster), `SMOOTH_SCROLL_LERP` is how quickly the page catches up with your wheel (higher = snappier, lower = glidier), `WHEEL_MULTIPLIER` is wheel sensitivity.
 - **Longer or shorter beats** (hand, pen, shake…): the `DURATION` object in the same file.
 - **Reorder or remove a scene:** edit the `place(...)` calls in `src/animations/masterTimeline.ts`.
 - **Change the pen's path:** `curvePoint` in `src/lib/curve.ts`. The line, pen and card positions all follow it.
-- **Change the glove:** `PARTS` in `src/components/graphics/GloveHand.tsx` (each finger is one thick line).
+- **Change the glove:** `PARTS`, `PALM` and `CUFF` in `src/components/graphics/GloveHand.tsx` (each finger is one thick line).
+- **Change the pen size:** `FountainPen.module.css` (width and height, plus the matching nib-tip origin in the comment).
+- **Change the glass shatter:** `RINGS` and `SECTORS` in `src/lib/shatter.ts` control how many shards and how fine they are near the impact; timings are in `src/animations/scenes/shatterScene.ts`.
 - **Colors and fonts:** `src/styles/tokens.css` (and the `--hue` in `Stage.module.css`, which drifts from blue to violet during the room shift).
 - **Swap the hand for something else** (a bullet, a broom): replace `GloveHand`, keep the `data-hand-wrap` and `data-hand` attributes.
 

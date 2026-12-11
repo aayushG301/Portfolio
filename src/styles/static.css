@@ -38,6 +38,7 @@
 [data-static] [data-pen],
 [data-static] [data-curve-svg],
 [data-static] [data-backdrop],
+[data-static] [data-shatter],
 [data-static] [data-scroll-hint] {
   display: none !important;
 }

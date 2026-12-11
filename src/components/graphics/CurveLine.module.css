@@ -17,6 +17,6 @@
 }
 .line {
   stroke: url(#curveStroke);
-  stroke-width: 3;
-  filter: drop-shadow(0 0 8px rgba(110, 160, 255, 0.55));
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 6px rgba(110, 160, 255, 0.5));
 }

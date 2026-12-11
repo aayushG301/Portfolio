@@ -5,7 +5,7 @@ import { pick } from '../helpers/dom';
 import type { SceneBuilder } from '../types';
 
 /**
- * Scene 1 → 2. A giant glove sweeps in from the left, pushes "Hello, Welcome" off the right
+ * Scene 1 → 2. An upright glove sweeps in from the left, pushes "Hello, Welcome" off the right
  * edge and drags the identity panel in behind it.
  *
  * Everything is driven by one number, the position of the fingertips (`tip`).
@@ -37,8 +37,8 @@ export const buildHandScene: SceneBuilder = ({ stage, q, onRefresh }) => {
       skewX: -7 * Math.min(1, pushed / (stageW * 0.35)),
     });
     gsap.set(hand, {
-      rotation: Math.sin(p * Math.PI * 3) * 2.4,
-      y: Math.sin(p * Math.PI * 2) * stageH * 0.018,
+      rotation: Math.sin(p * Math.PI * 3) * 2.2,
+      y: Math.sin(p * Math.PI * 2) * stageH * 0.012,
     });
   };
 
