@@ -5,7 +5,7 @@ import { pick } from '../helpers/dom';
 import type { SceneBuilder } from '../types';
 
 /**
- * Scene 1 → 2. An upright glove sweeps in from the left, pushes "Hello, Welcome" off the right
+ * Scene 1 → 2. A glove in the "pushing hand" pose sweeps in from the left, pushes "Hello, Welcome" off the right
  * edge and drags the identity panel in behind it.
  *
  * Everything is driven by one number, the position of the fingertips (`tip`).
@@ -27,7 +27,7 @@ export const buildHandScene: SceneBuilder = ({ stage, q, onRefresh }) => {
   const apply = (p: number) => {
     const stageW = stage.clientWidth;
     const stageH = stage.clientHeight;
-    const travel = stageW + handWrap.offsetWidth;
+    const travel = handWrap.offsetLeft + handWrap.offsetWidth;
     const tip = p * travel;
     const pushed = Math.max(0, tip - introText.offsetLeft);
 
@@ -36,9 +36,11 @@ export const buildHandScene: SceneBuilder = ({ stage, q, onRefresh }) => {
       x: pushed,
       skewX: -7 * Math.min(1, pushed / (stageW * 0.35)),
     });
+    // The hand leans a little further into the push once it touches the text, then rocks gently.
+    const lean = Math.min(1, pushed / (stageW * 0.25));
     gsap.set(hand, {
-      rotation: Math.sin(p * Math.PI * 3) * 2.2,
-      y: Math.sin(p * Math.PI * 2) * stageH * 0.012,
+      rotation: 2 + lean * 5 + Math.sin(p * Math.PI * 3) * 1.4,
+      y: Math.sin(p * Math.PI * 2) * stageH * 0.01,
     });
   };
 

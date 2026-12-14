@@ -12,7 +12,8 @@ export function IntroScene() {
           <SplitText text="Welcome" />
         </span>
         <span className={s.sub} data-intro-sub>
-          to my portfolio
+          Let me show you how I build.<br></br><br></br>
+          Scroll to begin.
         </span>
       </h1>
       <div className={s.hint} data-scroll-hint>

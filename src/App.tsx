@@ -3,6 +3,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { SceneDots } from '@/components/layout/SceneDots';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { Stage } from '@/components/layout/Stage';
+import { SceneNavigationContext } from '@/hooks/SceneNavigation';
 import { useMasterTimeline } from '@/hooks/useMasterTimeline';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
@@ -23,13 +24,13 @@ export default function App() {
   });
 
   return (
-    <>
+    <SceneNavigationContext.Provider value={goTo}>
       <Navbar activeId={activeId} onNavigate={goTo} />
       <SceneDots activeId={activeId} onNavigate={goTo} />
       {reduced ? null : <ScrollProgress />}
       <main>
         <Stage ref={stageRef} size={size} reduced={reduced} />
       </main>
-    </>
+    </SceneNavigationContext.Provider>
   );
 }

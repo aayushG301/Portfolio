@@ -11,17 +11,18 @@ interface ContentProps {
 
 /** The highlight blocks. Shared by the real scene and by every glass shard. */
 export function HighlightsContent({ clone = false }: ContentProps) {
+  const hook = clone ? undefined : '';
   return (
     <div className={s.layout} aria-hidden={clone || undefined}>
-      {highlights.map((block) => (
-        <div key={block.title} className={s.block} data-highlight={clone ? undefined : ''}>
-          <h2 className={s.title}>{block.title}</h2>
-          <ul className={s.items}>
-            {block.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
+      <h2 className={s.heading} data-highlight={hook}>
+        Highlights
+      </h2>
+      {highlights.map((item) => (
+        <article key={item.title} className={s.block} data-highlight={hook}>
+          <p className={s.period}>{item.period}</p>
+          <h3 className={s.title}>{item.title}</h3>
+          <p className={s.text}>{item.text}</p>
+        </article>
       ))}
     </div>
   );

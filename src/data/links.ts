@@ -8,8 +8,6 @@ export const profileLinks: ProfileLink[] = [
   { label: 'GitHub', url: '' },
   { label: 'LinkedIn', url: '' },
   { label: 'LeetCode', url: '' },
-  { label: 'Codeforces', url: '' },
-  { label: 'CodeChef', url: '' },
 ];
 
 /** File lives in /public, so it is served from the site root. */

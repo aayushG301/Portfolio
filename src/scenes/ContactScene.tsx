@@ -5,14 +5,13 @@ export function ContactScene() {
   const links = profileLinks.filter((link) => link.url.trim() !== '');
 
   return (
-    <section id="contact" className={s.scene} data-scene="contact" aria-label="Contact">
+    <section id="contact" className={s.scene} data-scene="contact" aria-label="Get in touch">
       <div className={s.inner}>
         <h2 className={s.title} data-contact-item>
           Let&rsquo;s build something solid.
         </h2>
         <p className={s.lead} data-contact-item>
-          I&rsquo;m looking for software engineering internships. If your team ships backend-heavy
-          products, I&rsquo;d love to hear from you.
+          {profile.contactPitch}
         </p>
         <div className={s.actions} data-contact-item>
           <a className={s.primary} href={`mailto:${profile.email}`}>
@@ -35,7 +34,7 @@ export function ContactScene() {
         ) : null}
       </div>
       <p className={s.foot} data-contact-item>
-        &copy; {new Date().getFullYear()} {profile.name}
+        &copy; {new Date().getFullYear()} {profile.name} · {profile.location}
       </p>
     </section>
   );

@@ -20,6 +20,8 @@ export interface SceneResult {
   settle: number;
   /** Optional nav id for this scene. */
   id?: SceneId;
+  /** Extra nav marks inside this scene, as times inside `timeline`. */
+  marks?: Array<{ id: SceneId; at: number }>;
 }
 
 export type SceneBuilder = (ctx: SceneContext) => SceneResult;

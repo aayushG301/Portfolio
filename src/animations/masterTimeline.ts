@@ -6,8 +6,9 @@ import { playEntrance } from './entrance';
 import { buildHandScene } from './scenes/handScene';
 import { buildIdentityExit } from './scenes/identityExit';
 import { buildPenScene } from './scenes/penScene';
-import { buildRoomShift } from './scenes/roomShift';
-import { buildProjectsScene } from './scenes/projectsScene';
+import { buildAboutScene } from './scenes/aboutScene';
+import { buildProjectsTour } from './scenes/projectsTour';
+import { buildExperienceScene } from './scenes/experienceScene';
 import { buildShakeFall } from './scenes/shakeFall';
 import { buildHighlightsScene } from './scenes/highlightsScene';
 import { buildShatterScene } from './scenes/shatterScene';
@@ -33,7 +34,7 @@ interface Mark {
 /** Picks the scene whose settle point is the latest one at or before `time`. */
 function pickActive(marks: Mark[], time: number): SceneId {
   let current: SceneId = 'home';
-  for (const mark of marks) {
+  for (const mark of [...marks].sort((a, b) => a.time - b.time)) {
     if (mark.time <= time + 0.7) current = mark.id;
   }
   return current;
@@ -43,7 +44,8 @@ function pickActive(marks: Mark[], time: number): SceneId {
  * The whole story, in order. Each scene is a small module that returns a timeline; this file
  * only decides where on the shared scroll-scrubbed timeline each one starts.
  *
- * To reorder, add or remove a scene, edit the `place(...)` calls below.
+ * To reorder, add or remove a scene, edit the `place(...)` calls below. The projects tour adds
+ * one wall per entry in src/data/projects.ts on its own.
  */
 export function buildMasterTimeline(stage: HTMLElement, options: MasterOptions): MasterTimeline {
   const refreshers: Array<() => void> = [];
@@ -60,16 +62,18 @@ export function buildMasterTimeline(stage: HTMLElement, options: MasterOptions):
     const scene = build(ctx);
     timeline.add(scene.timeline, start);
     if (scene.id) marks.push({ id: scene.id, time: start + scene.settle });
+    scene.marks?.forEach((mark) => marks.push({ id: mark.id, time: start + mark.at }));
     return start;
   };
 
   place(buildHandScene, 0);
   place(buildIdentityExit);
+  place(buildAboutScene, timeline.duration() - 0.6);
   place(buildPenScene, timeline.duration() - 0.5);
-  const shift = place(buildRoomShift);
-  place(buildProjectsScene, shift + 1.6);
+  place(buildProjectsTour);
   const shake = place(buildShakeFall);
-  place(buildHighlightsScene, shake + DURATION.shake + 0.9);
+  place(buildExperienceScene, shake + DURATION.shake + 0.9);
+  place(buildHighlightsScene, timeline.duration() - 0.6);
   place(buildShatterScene);
 
   let active: SceneId = 'home';

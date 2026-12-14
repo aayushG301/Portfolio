@@ -17,13 +17,13 @@ const GLYPHS = [
 export function RoomBackdrop() {
   return (
     <div className={s.backdrop} data-backdrop aria-hidden="true">
-      <div className={`${s.layer} ${s.far}`} data-depth="8" />
-      <div className={`${s.layer} ${s.mid}`} data-depth="18">
+      <div className={`${s.layer} ${s.far}`} data-depth="12" />
+      <div className={`${s.layer} ${s.mid}`} data-depth="26">
         <span className={s.floor} />
         <span className={s.seam} style={{ left: '30%' }} />
         <span className={s.seam} style={{ left: '62%' }} />
       </div>
-      <div className={`${s.layer} ${s.near}`} data-depth="32">
+      <div className={`${s.layer} ${s.near}`} data-depth="46">
         {GLYPHS.map((g) => (
           <span key={g.ch} className={s.glyph} style={{ left: g.left, top: g.top }}>
             {g.ch}

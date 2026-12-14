@@ -22,12 +22,13 @@ function buildShakeFrames(count: number) {
 }
 
 /**
- * Scene 4 → 5. The whole screen shakes, then every project element falls out of frame
+ * Scene 4 → 5. The whole screen shakes, then every element of the last project falls out of frame
  * with its own rotation and drift.
  */
 export const buildShakeFall: SceneBuilder = ({ stage, q }) => {
   const shaker = pick(q('[data-shaker]'), 'shaker');
-  const projects = pick(q('[data-scene="projects"]'), 'projects scene');
+  const slides = q('[data-project-slide]');
+  const lastSlide = pick([slides[slides.length - 1]], 'last project');
   const fallers = q('[data-fall]');
   const timeline = gsap.timeline();
 
@@ -49,7 +50,7 @@ export const buildShakeFall: SceneBuilder = ({ stage, q }) => {
     );
   });
 
-  timeline.set(projects, { autoAlpha: 0 }, Math.max(timeline.duration(), DURATION.fall));
+  timeline.set(lastSlide, { autoAlpha: 0 }, Math.max(timeline.duration(), DURATION.fall));
 
   return { timeline, settle: 0 };
 };

@@ -25,7 +25,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 78%;
+  top: 94%;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(160, 185, 255, 0.28) 20%, rgba(160, 185, 255, 0.28) 80%, transparent);
 }
@@ -35,13 +35,13 @@
   left: 0;
   right: 0;
   top: 0;
-  height: 22vh;
-  background: linear-gradient(180deg, rgba(120, 160, 255, 0.07), transparent);
+  height: 6vh;
+  background: linear-gradient(180deg, rgba(120, 160, 255, 0.06), transparent);
 }
 .seam {
   position: absolute;
   top: 0;
-  bottom: 22%;
+  bottom: 6%;
   width: 1px;
   background: linear-gradient(180deg, transparent, rgba(160, 185, 255, 0.12), transparent);
 }

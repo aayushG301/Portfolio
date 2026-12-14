@@ -1,98 +1,64 @@
 import s from './GloveHand.module.css';
 
-interface Part {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  w: number;
-}
-
 /**
- * A cartoon glove standing upright: four fingers side by side with natural lengths, and a thumb
- * that is exactly one finger thick, angled out on the pushing side.
+ * A cartoon glove in the "pushing hand" pose: wrist coming in from the left, four layered
+ * fingers pointing up and leaning forward, palm facing right, thumb tucked low on the front.
  *
- * Each finger is a thick round-capped line. Drawing every part twice (a dark pass a few px wider,
- * then the light pass) gives one clean outline around the whole silhouette, and the narrow gaps
- * between neighbouring fingers show as crisp dark separators.
+ * Every part is a thick round-capped line. Drawing a dark pass a few px wider and then the light
+ * pass gives a clean outline. Fingers are painted back to front, each with its own outline,
+ * which creates the crisp layered look between neighbouring fingers.
  */
-const FINGER = 66;
-const PARTS: Part[] = [
-  { x1: 150, y1: 500, x2: 150, y2: 272, w: FINGER }, // little finger
-  { x1: 223, y1: 500, x2: 223, y2: 192, w: FINGER }, // ring finger
-  { x1: 296, y1: 500, x2: 296, y2: 152, w: FINGER }, // middle finger
-  { x1: 369, y1: 500, x2: 369, y2: 197, w: FINGER }, // index finger
-  { x1: 386, y1: 620, x2: 478, y2: 455, w: FINGER }, // thumb
+const INK = '#0a1226';
+const OUTLINE = 12;
+const FINGER_WIDTH = 60;
+const LEAN = 8;
+
+/** x position, base y, tip y. Back finger first, so the front finger is shortest. */
+const FINGERS: Array<[number, number, number]> = [
+  [236, 470, 80],
+  [278, 470, 124],
+  [320, 470, 172],
+  [362, 470, 232],
 ];
 
-const PALM = { x: 118, y: 440, w: 284, h: 310, r: 60 };
-const CUFF = { x: 108, y: 735, w: 304, h: 140, r: 32 };
-const OUTLINE = 12;
-const INK = '#0a1226';
+function Capsule({ x1, y1, x2, y2, width }: { x1: number; y1: number; x2: number; y2: number; width: number }) {
+  return (
+    <>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth={width + OUTLINE} />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="url(#gloveFill)" strokeWidth={width} />
+    </>
+  );
+}
 
 export function GloveHand() {
   return (
     <div className={s.wrap} data-hand-wrap aria-hidden="true">
-      <svg className={s.svg} viewBox="90 90 440 810" data-hand focusable="false">
+      <svg className={s.svg} viewBox="0 30 470 690" data-hand focusable="false">
         <defs>
-          <linearGradient id="gloveFill" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="880">
+          <linearGradient id="gloveFill" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="700">
             <stop offset="0" stopColor="#ffffff" />
             <stop offset="1" stopColor="#c3d3f3" />
           </linearGradient>
         </defs>
+
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          {/* Pass 1: dark silhouette */}
-          <g stroke={INK}>
-            {PARTS.map((p, i) => (
-              <line key={i} x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} strokeWidth={p.w + OUTLINE} />
+          <g transform={`rotate(${LEAN} 300 640)`}>
+            {/* Palm outline first, so the fingers can sit on top of it */}
+            <line x1="298" y1="585" x2="302" y2="440" stroke={INK} strokeWidth={196 + OUTLINE} />
+            {FINGERS.map(([x, base, tip]) => (
+              <Capsule key={x} x1={x} y1={base} x2={x} y2={tip} width={FINGER_WIDTH} />
             ))}
-            <rect
-              x={PALM.x}
-              y={PALM.y}
-              width={PALM.w}
-              height={PALM.h}
-              rx={PALM.r}
-              fill={INK}
-              strokeWidth={OUTLINE}
-            />
+            {/* Palm fill hides the finger bases, so fingers grow out of the palm without seams */}
+            <line x1="298" y1="585" x2="302" y2="440" stroke="url(#gloveFill)" strokeWidth="196" />
+            {/* Thumb: outlined bump on the front, melting into the palm at its lower end */}
+            <Capsule x1={374} y1={556} x2={382} y2={410} width={70} />
+            <line x1="372" y1="590" x2="372" y2="520" stroke="url(#gloveFill)" strokeWidth="72" />
           </g>
 
-          {/* Pass 2: light glove on top */}
-          <g stroke="url(#gloveFill)">
-            {PARTS.map((p, i) => (
-              <line key={i} x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} strokeWidth={p.w} />
-            ))}
-            <rect
-              x={PALM.x}
-              y={PALM.y}
-              width={PALM.w}
-              height={PALM.h}
-              rx={PALM.r}
-              fill="url(#gloveFill)"
-              stroke="none"
-            />
-          </g>
-
-          {/* Back-of-glove stitching between the fingers */}
-          <g stroke="#8ea6d6" strokeWidth="5" opacity="0.95">
-            <path d="M186 452 V540" />
-            <path d="M260 452 V548" />
-            <path d="M333 452 V540" />
-          </g>
-
-          {/* Cuff */}
-          <rect
-            x={CUFF.x}
-            y={CUFF.y}
-            width={CUFF.w}
-            height={CUFF.h}
-            rx={CUFF.r}
-            fill="url(#gloveFill)"
-            stroke={INK}
-            strokeWidth="7"
-          />
-          <path d="M132 782 H388" stroke="#9fb4de" strokeWidth="4" opacity="0.75" />
-          <path d="M132 822 H388" stroke="#9fb4de" strokeWidth="4" opacity="0.5" />
+          {/* Cuff over the wrist */}
+          <rect x="8" y="528" width="238" height="168" rx="30" fill="url(#gloveFill)" stroke={INK} strokeWidth="7" />
+          <path d="M52 548V676" stroke="#9fb4de" strokeWidth="4" opacity="0.7" />
+          <path d="M92 548V676" stroke="#9fb4de" strokeWidth="4" opacity="0.45" />
         </g>
       </svg>
     </div>
