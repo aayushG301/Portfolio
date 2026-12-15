@@ -1,0 +1,17 @@
+.section {
+  position: relative;
+  padding: var(--section-py) var(--gutter-x);
+  background-color: var(--surface-bg);
+  color: var(--surface-text);
+  border-top: 1px solid var(--surface-border);
+}
+
+.section:first-of-type {
+  border-top: 0;
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}

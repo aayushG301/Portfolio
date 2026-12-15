@@ -1,0 +1,167 @@
+.atlasGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .atlasGrid {
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 36px;
+  }
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.categoryCard {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-dark);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.categoryTitle {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-ivory);
+}
+
+.nodeGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nodeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background-color: var(--color-deep-graphite);
+  border: 1px solid var(--color-border-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-muted-light);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.nodeBtn:hover {
+  border-color: var(--color-signal-blue);
+  color: var(--color-ivory);
+}
+
+.nodeBtnActive {
+  background-color: var(--color-signal-blue);
+  border-color: var(--color-signal-blue);
+  color: #ffffff;
+}
+
+.nodeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-border-dark);
+}
+
+.nodeDotConnected {
+  background-color: var(--color-electric-lime);
+}
+
+.nodeBtnActive .nodeDot {
+  background-color: #ffffff;
+}
+
+.inspector {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-deep-graphite);
+  border: 1px solid var(--color-border-dark);
+  display: grid;
+  gap: 18px;
+}
+
+.hubBox {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-dark);
+  display: grid;
+  gap: 4px;
+}
+
+.hubLabel {
+  color: var(--color-signal-blue);
+}
+
+.hubTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-ivory);
+}
+
+.connectedList {
+  display: grid;
+  gap: 10px;
+}
+
+.connectedCard {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-signal-blue);
+  display: grid;
+  gap: 6px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.connectedCard:hover {
+  transform: translateY(-2px);
+}
+
+.connectedTitle {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ivory);
+}
+
+.connectedCat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-muted-light);
+}
+
+.emptyNote {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-muted-light);
+}

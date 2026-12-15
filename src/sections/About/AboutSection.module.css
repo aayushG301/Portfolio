@@ -1,0 +1,208 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+
+@media (min-width: 920px) {
+  .layout {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+}
+
+.portraitStage {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  perspective: 900px;
+}
+
+.geometricFrame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 420px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-deep-graphite);
+  border: 1px solid var(--color-border-dark);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, 90% 0, 100% 10%, 100% 100%, 10% 100%, 0 90%);
+  transform-style: preserve-3d;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+  will-change: transform;
+}
+
+.geometricFrame:hover {
+  border-color: var(--color-signal-blue);
+}
+
+.portraitImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.geometricFrame:hover .portraitImg {
+  transform: scale(1.03);
+}
+
+.frameOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--px, 50%) var(--py, 50%),
+    rgba(54, 91, 255, 0.2),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.geometricFrame:hover .frameOverlay {
+  opacity: 1;
+}
+
+.monogramPlaceholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: radial-gradient(circle at 30% 25%, rgba(54, 91, 255, 0.16), transparent 60%);
+}
+
+.monogramMark {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-ivory);
+}
+
+.monogramSub {
+  color: var(--color-muted-light);
+  text-align: center;
+}
+
+.annotations {
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+}
+
+.annotationRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.annotationLabel {
+  color: var(--color-muted-light);
+}
+
+.annotationValue {
+  font-size: 14px;
+  color: var(--color-ivory);
+  text-align: right;
+}
+
+.editorial {
+  display: grid;
+  gap: 28px;
+}
+
+.nameDisplay {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-ivory);
+}
+
+.roleLine {
+  color: var(--color-signal-blue);
+  margin-top: 8px;
+}
+
+.paragraphs {
+  display: grid;
+  gap: 16px;
+  color: var(--color-muted-light);
+  max-width: 58ch;
+}
+
+.subBlock {
+  display: grid;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border-dark);
+}
+
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.interestTag {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-dark);
+  font-size: 13px;
+  color: var(--color-ivory);
+}
+
+.eduCard {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-dark);
+  display: grid;
+  gap: 6px;
+}
+
+.eduHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eduSchool {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-ivory);
+}
+
+.eduPeriod {
+  color: var(--color-electric-lime);
+}
+
+.eduDegree {
+  font-size: 15px;
+  color: var(--color-ivory);
+}
+
+.eduDesc {
+  font-size: 14px;
+  color: var(--color-muted-light);
+  margin-top: 4px;
+}

@@ -1,90 +1,191 @@
-/** Shapes of everything editable in src/data. Change content there, not in components. */
-
-export interface Principle {
-  title: string;
-  text: string;
-}
-
 export interface Profile {
   name: string;
-  roles: string[];
-  /** The one-line pitch shown under the name. */
-  headline: string;
-  /** Two-sentence introduction shown next to the name. */
-  intro: string;
-  /** "Currently building…" line. */
-  currently: string;
+  monogram: string;
+  role: string;
+  shortTitle: string;
   location: string;
-  email: string;
-  facts: string[];
-  /** Paragraphs of the About screen. */
-  about: string[];
-  principles: Principle[];
-  exploring: string[];
-  /** Closing paragraph on the contact screen. */
-  contactPitch: string;
+  heroEyebrow: string;
+  heroHeadline: string[];
+  introduction: string;
+  portrait: string;
+  showPortrait: boolean;
+  showAvailability: boolean;
+  availabilityText?: string;
 }
 
-export interface Education {
-  school: string;
-  degree: string;
-  period: string;
-  place: string;
-}
+export type ProjectStatus = 'completed' | 'in-progress' | 'planned';
 
-export interface SkillGroup {
+export type ProjectDemoType =
+  | 'lms-architecture'
+  | 'game-of-life'
+  | 'flagfilter-diff'
+  | 'flash-sale-preview'
+  | 'none';
+
+export interface ArchitectureModule {
+  id: string;
   title: string;
-  items: string[];
-}
-
-export interface ExternalLink {
-  label: string;
-  /** Leave empty to hide the link until you add your URL. */
-  url: string;
+  layer: 'auth' | 'domain' | 'progress' | 'engagement' | 'infrastructure';
+  summary: string;
+  responsibilities: string[];
+  endpoints?: string[];
+  files?: string[];
 }
 
 export interface Project {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  longDescription?: string;
+
+  status: ProjectStatus;
+  statusNote?: string;
+  featured: boolean;
+  visible: boolean;
+  order: number;
+
+  technologies: string[];
+  features: string[];
+
+  problem?: string;
+  solution?: string;
+  contribution?: string;
+  architecture?: string;
+  architectureModules?: ArchitectureModule[];
+  engineeringDecisions?: string[];
+  challenges?: string[];
+  outcomes?: string[];
+
+  demoType?: ProjectDemoType;
+
+  coverImage?: string;
+  gallery?: string[];
+
+  demoUrl?: string;
+  repositoryUrl?: string;
+  caseStudyUrl?: string;
+  contributionUrl?: string;
+}
+
+export interface Skill {
+  id: string;
   name: string;
-  tagline: string;
-  status: 'Shipped' | 'In progress';
-  year: string;
-  kind: string;
-  role: string;
-  summary: string;
-  problem: string;
-  approach: string[];
-  outcome: string[];
-  stack: string[];
-  /** Live demo, source code, case study. Empty urls are hidden. */
-  links: ExternalLink[];
+  /** Project IDs where this skill is genuinely applied. */
+  projects: string[];
+  note?: string;
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  order: number;
+  skills: Skill[];
+}
+
+export interface Achievement {
+  id: string;
+  title: string;
+  value: string;
+  description: string;
+  date?: string;
+  link?: string;
+  visible: boolean;
+  order: number;
 }
 
 export interface ExperienceEntry {
-  period: string;
-  title: string;
+  id: string;
   organisation: string;
-  points: string[];
+  position: string;
+  location: string;
+  employmentType: string;
+  startDate: string;
+  endDate?: string;
+  current: boolean;
+  description: string;
+  responsibilities: string[];
+  achievements?: string[];
+  technologies?: string[];
+  links?: { label: string; url: string }[];
+  visible: boolean;
+  order: number;
 }
 
-export interface Highlight {
-  title: string;
-  period: string;
-  text: string;
+export interface EducationEntry {
+  id: string;
+  institution: string;
+  shortName?: string;
+  qualification: string;
+  field: string;
+  startDate: string;
+  endDate: string;
+  location: string;
+  description?: string;
+  visible: boolean;
+  order: number;
 }
 
-export type ProfileLink = ExternalLink;
+export interface AboutContent {
+  eyebrow: string;
+  heading: string;
+  paragraphs: string[];
+  interests: string[];
+  annotations: { label: string; value: string }[];
+}
 
-export type SceneId =
+export interface ContactInfo {
+  eyebrow: string;
+  heading: string;
+  subheading: string;
+  email: string;
+  phone: string;
+  showPhone: boolean;
+  location: string;
+}
+
+export interface SocialLink {
+  id: string;
+  label: string;
+  handle: string;
+  url: string;
+  visible: boolean;
+  order: number;
+}
+
+export interface ResumeConfig {
+  url: string;
+  label: string;
+  downloadLabel: string;
+  visible: boolean;
+}
+
+export type SectionId =
   | 'home'
-  | 'about'
+  | 'work'
   | 'skills'
-  | 'projects'
-  | 'experience'
   | 'highlights'
+  | 'experience'
+  | 'about'
   | 'contact';
 
-export interface SceneRef {
-  /** Matches a label registered by the master timeline. */
-  id: SceneId;
+export interface NavItem {
+  id: SectionId;
   label: string;
+  visible: boolean;
+  order: number;
+}
+
+export interface SiteConfig {
+  title: string;
+  description: string;
+  ogImage: string;
+  favicon: string;
+  enable3D: boolean;
+  sections: {
+    id: SectionId;
+    visible: boolean;
+    surface: 'dark' | 'light';
+  }[];
 }

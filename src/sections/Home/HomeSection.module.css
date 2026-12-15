@@ -1,0 +1,164 @@
+.hero {
+  position: relative;
+  min-height: min(100svh, 960px);
+  padding: calc(var(--nav-height) + clamp(36px, 6vw, 72px)) var(--gutter-x) clamp(56px, 8vw, 96px);
+  background-color: var(--color-graphite);
+  color: var(--color-ivory);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.grid {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(20px, 2.5vw, 28px);
+}
+
+.eyebrow {
+  color: var(--color-muted-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrowDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-electric-lime);
+  flex-shrink: 0;
+}
+
+.headline {
+  display: grid;
+  gap: 4px;
+  color: var(--color-ivory);
+}
+
+.headlineLine {
+  display: block;
+}
+
+.intro {
+  max-width: 56ch;
+  color: var(--color-muted-light);
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.modeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-dark);
+}
+
+.modeLabel {
+  color: var(--color-muted-light);
+  margin-right: 4px;
+}
+
+.modeChoice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-panel);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted-light);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.modeChoice:hover {
+  border-color: var(--color-signal-blue);
+  color: var(--color-ivory);
+}
+
+.modeChoiceActive {
+  border-color: var(--color-signal-blue);
+  background-color: rgba(54, 91, 255, 0.16);
+  color: var(--color-ivory);
+}
+
+.sculptureWrap {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 42vw, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sculptureMeta {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: rgba(16, 18, 22, 0.72);
+  border: 1px solid var(--color-border-dark);
+  color: var(--color-muted-light);
+  pointer-events: none;
+}
+
+/* Entrance stagger */
+.reveal {
+  animation: heroReveal 560ms var(--ease-out) both;
+}
+
+.revealDelay1 {
+  animation-delay: 120ms;
+}
+
+.revealDelay2 {
+  animation-delay: 240ms;
+}
+
+.revealDelay3 {
+  animation-delay: 360ms;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

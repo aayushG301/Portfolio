@@ -1,0 +1,93 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.content {
+  display: grid;
+  gap: 24px;
+}
+
+.heading {
+  max-width: 18ch;
+}
+
+.sub {
+  color: var(--surface-text-muted);
+  max-width: 52ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.socialGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.socialCard {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  border: 1px solid var(--surface-border);
+  display: grid;
+  gap: 4px;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.socialCard:hover {
+  border-color: var(--color-signal-blue);
+  transform: translateY(-2px);
+}
+
+.socialLabel {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--surface-text);
+}
+
+.socialHandle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--surface-text-muted);
+}
+
+.convergeGraphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-graphite);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-border-dark);
+}
+
+.footer {
+  margin-top: clamp(56px, 8vw, 96px);
+  padding-top: 24px;
+  border-top: 1px solid var(--surface-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--surface-text-muted);
+}

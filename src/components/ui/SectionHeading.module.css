@@ -1,0 +1,25 @@
+.header {
+  display: grid;
+  gap: 16px;
+  max-width: 780px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.eyebrow {
+  color: var(--color-signal-blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background-color: var(--color-signal-blue);
+}
+
+.lead {
+  color: var(--surface-text-muted);
+  max-width: 62ch;
+}

@@ -1,0 +1,36 @@
+.list {
+  display: grid;
+  gap: 20px;
+}
+
+.entry {
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-dark);
+  display: grid;
+  gap: 12px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.role {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.org {
+  color: var(--color-muted-light);
+}
+
+.points {
+  display: grid;
+  gap: 6px;
+  color: var(--color-muted-light);
+}

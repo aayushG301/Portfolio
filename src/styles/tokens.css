@@ -1,22 +1,75 @@
 :root {
-  --bg-0: #03050c;
-  --bg-1: #060a1a;
-  --bg-2: #0a1330;
-  --text: #e9eeff;
-  --text-dim: #a3aecd;
-  --text-faint: #66729a;
-  --line: rgba(160, 185, 255, 0.14);
-  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));
+  /* Core Palette — The Living Systems Atlas */
+  --color-graphite: #171a20;
+  --color-deep-graphite: #101216;
+  --color-panel: #20242c;
+  --color-ivory: #f1f0e9;
+  --color-soft-ivory: #e8e7df;
+  --color-signal-blue: #365bff;
+  --color-signal-blue-hover: #2548eb;
+  --color-electric-lime: #d6ef54;
+  --color-muted-dark: #626874;
+  --color-muted-light: #a4a9b2;
+  --color-border-light: #d8d8d0;
+  --color-border-dark: #343943;
 
-  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter Variable', Inter, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  /* Semantic Text & Surface Defaults (Dark Surface Base) */
+  --color-text-primary: #f1f0e9;
+  --color-text-secondary: var(--color-muted-light);
+  --color-text-on-light: #171a20;
+  --color-text-secondary-on-light: var(--color-muted-dark);
+  --color-border: var(--color-border-dark);
 
-  --nav-h: 68px;
-  --pad-x: clamp(20px, 6vw, 96px);
-  --radius: 18px;
+  /* Typography */
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale (responsive clamp) */
+  --text-hero: clamp(2.75rem, 6.2vw, 5.75rem);
+  --text-section: clamp(2.125rem, 4.4vw, 4.25rem);
+  --text-project: clamp(1.625rem, 2.5vw, 2.5rem);
+  --text-subhead: clamp(1.1875rem, 1.5vw, 1.5rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.125rem);
+  --text-meta: clamp(0.6875rem, 0.8vw, 0.8125rem);
+
+  /* Layout & Spacing */
+  --max-width: 1280px;
+  --nav-height: 72px;
+  --gutter-x: clamp(20px, 5vw, 64px);
+  --section-py: clamp(72px, 10vw, 136px);
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+
+  /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 520ms;
+}
 
-  /* Fallback accent for UI that lives outside the stage (navbar, progress bar). */
-  --accent-static: #8fb4ff;
+/* Light surface theme helper */
+[data-surface='light'] {
+  --surface-bg: var(--color-ivory);
+  --surface-bg-alt: var(--color-soft-ivory);
+  --surface-text: var(--color-text-on-light);
+  --surface-text-muted: var(--color-text-secondary-on-light);
+  --surface-border: var(--color-border-light);
+  --surface-card: #ffffff;
+  color: var(--surface-text);
+  background-color: var(--surface-bg);
+}
+
+/* Dark surface theme helper */
+[data-surface='dark'] {
+  --surface-bg: var(--color-graphite);
+  --surface-bg-alt: var(--color-deep-graphite);
+  --surface-text: var(--color-text-primary);
+  --surface-text-muted: var(--color-text-secondary);
+  --surface-border: var(--color-border-dark);
+  --surface-card: var(--color-panel);
+  color: var(--surface-text);
+  background-color: var(--surface-bg);
 }

@@ -1,0 +1,152 @@
+.wrap {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-graphite);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-border-dark);
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.flowStep {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-muted-light);
+}
+
+.flowArrow {
+  color: var(--color-signal-blue);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.moduleList {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.moduleBtn {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-dark);
+  display: grid;
+  gap: 4px;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.moduleBtn:hover {
+  border-color: var(--color-signal-blue);
+}
+
+.moduleBtnActive {
+  border-color: var(--color-signal-blue);
+  background-color: rgba(54, 91, 255, 0.14);
+}
+
+.moduleLayer {
+  color: var(--color-signal-blue);
+}
+
+.moduleTitle {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-ivory);
+}
+
+.moduleSummary {
+  font-size: 13px;
+  color: var(--color-muted-light);
+}
+
+.inspector {
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-deep-graphite);
+  border: 1px solid var(--color-border-dark);
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.inspectorGroup {
+  display: grid;
+  gap: 8px;
+}
+
+.groupLabel {
+  color: var(--color-muted-light);
+}
+
+.respList {
+  display: grid;
+  gap: 6px;
+}
+
+.respItem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-ivory);
+}
+
+.respItem::before {
+  content: '—';
+  color: var(--color-electric-lime);
+  font-family: var(--font-mono);
+}
+
+.codeChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.codeChip {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ivory);
+}

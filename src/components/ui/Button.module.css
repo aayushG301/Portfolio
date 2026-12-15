@@ -1,0 +1,56 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.primary {
+  background-color: var(--color-signal-blue);
+  color: #ffffff;
+  border: 1px solid var(--color-signal-blue);
+}
+
+.primary:hover {
+  background-color: var(--color-signal-blue-hover);
+  border-color: var(--color-signal-blue-hover);
+}
+
+.secondary {
+  background-color: transparent;
+  color: var(--surface-text, var(--color-text-primary));
+  border: 1px solid var(--surface-border, var(--color-border-dark));
+}
+
+.secondary:hover {
+  border-color: var(--color-signal-blue);
+  color: var(--color-signal-blue);
+}
+
+.ghost {
+  padding: 10px 14px;
+  background-color: transparent;
+  color: var(--surface-text-muted, var(--color-muted-light));
+  border: 1px solid transparent;
+}
+
+.ghost:hover {
+  color: var(--surface-text, var(--color-text-primary));
+  border-color: var(--surface-border, var(--color-border-dark));
+}
