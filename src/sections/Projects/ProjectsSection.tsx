@@ -3,9 +3,6 @@ import { SectionContainer } from '@/components/layout/SectionContainer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import type { Project } from '@/types/content';
 import { LmsArchitectureDemo } from './demos/LmsArchitectureDemo';
-import { GameOfLifeDemo } from './demos/GameOfLifeDemo';
-import { FlagfilterDiffDemo } from './demos/FlagfilterDiffDemo';
-import { FlashSalePreviewDemo } from './demos/FlashSalePreviewDemo';
 import s from './ProjectsSection.module.css';
 
 interface ProjectsSectionProps {
@@ -14,20 +11,10 @@ interface ProjectsSectionProps {
 }
 
 function renderDemo(project: Project) {
-  switch (project.demoType) {
-    case 'lms-architecture':
-      return project.architectureModules ? (
-        <LmsArchitectureDemo modules={project.architectureModules} />
-      ) : null;
-    case 'game-of-life':
-      return <GameOfLifeDemo />;
-    case 'flagfilter-diff':
-      return <FlagfilterDiffDemo />;
-    case 'flash-sale-preview':
-      return <FlashSalePreviewDemo />;
-    default:
-      return null;
+  if (project.demoType === 'lms-architecture' && project.architectureModules) {
+    return <LmsArchitectureDemo modules={project.architectureModules} />;
   }
+  return null;
 }
 
 export function ProjectsSection({ projects, sectionNumber }: ProjectsSectionProps) {
@@ -52,9 +39,11 @@ export function ProjectsSection({ projects, sectionNumber }: ProjectsSectionProp
           const statusLabel =
             project.status === 'completed'
               ? 'Completed'
-              : project.status === 'in-progress'
-                ? 'In Development'
-                : 'Planned';
+              : project.status === 'Hackathon'
+                ? 'Hackathon'
+                : project.status === 'in-progress'
+                  ? 'In progress'
+                  : 'Planned';
 
           const externalLinks = [
             project.contributionUrl ? { label: 'Pull Request #236 ↗', url: project.contributionUrl } : null,
@@ -78,7 +67,13 @@ export function ProjectsSection({ projects, sectionNumber }: ProjectsSectionProp
                     </span>
                     <span className={s.statusPill}>
                       <span
-                        className={`${s.statusDot}${project.status === 'in-progress' ? ` ${s.statusDotProgress}` : ''}`}
+                        className={`${s.statusDot}${
+                          project.status === 'in-progress'
+                            ? ` ${s.statusDotProgress}`
+                            : project.status === 'Hackathon'
+                              ? ` ${s.statusDotHackathon}`
+                              : ''
+                        }`}
                         aria-hidden="true"
                       />
                       {statusLabel}

@@ -2,18 +2,21 @@ export interface Profile {
   name: string;
   monogram: string;
   role: string;
+  roles?: string[];
   shortTitle: string;
   location: string;
   heroEyebrow: string;
   heroHeadline: string[];
   introduction: string;
+  currently?: string;
+  chips?: string[];
   portrait: string;
   showPortrait: boolean;
   showAvailability: boolean;
   availabilityText?: string;
 }
 
-export type ProjectStatus = 'completed' | 'in-progress' | 'planned';
+export type ProjectStatus = 'completed' | 'in-progress' | 'planned' | 'Hackathon';
 
 export type ProjectDemoType =
   | 'lms-architecture'
@@ -131,6 +134,8 @@ export interface AboutContent {
   eyebrow: string;
   heading: string;
   paragraphs: string[];
+  howIBuild?: { title: string; text: string }[];
+  exploring?: string[];
   interests: string[];
   annotations: { label: string; value: string }[];
 }

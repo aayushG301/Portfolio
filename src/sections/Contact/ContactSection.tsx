@@ -97,8 +97,9 @@ export function ContactSection({
       </div>
 
       <footer className={s.footer}>
-        <span className="t-meta">{profile.name}</span>
-        <span className="t-meta">{contact.location}</span>
+        <span className="t-meta">
+          © {new Date().getFullYear()} {profile.name} · {contact.location}
+        </span>
       </footer>
     </SectionContainer>
   );

@@ -124,6 +124,37 @@ export function AboutSection({
             ))}
           </div>
 
+          {about.howIBuild && about.howIBuild.length > 0 ? (
+            <div className={s.subBlock}>
+              <span className="t-meta" style={{ color: 'var(--color-muted-light)' }}>
+                How I build
+              </span>
+              <div style={{ display: 'grid', gap: 12 }}>
+                {about.howIBuild.map((item) => (
+                  <div key={item.title} className={s.eduCard}>
+                    <div className={s.eduSchool}>{item.title}</div>
+                    <p className={s.eduDesc}>{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {about.exploring && about.exploring.length > 0 ? (
+            <div className={s.subBlock}>
+              <span className="t-meta" style={{ color: 'var(--color-muted-light)' }}>
+                Currently exploring
+              </span>
+              <div className={s.interests}>
+                {about.exploring.map((item) => (
+                  <span key={item} className={s.interestTag}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           <div className={s.subBlock}>
             <span className="t-meta" style={{ color: 'var(--color-muted-light)' }}>
               Interests &amp; Pursuits

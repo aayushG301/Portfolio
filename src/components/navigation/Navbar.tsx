@@ -29,7 +29,13 @@ export function Navbar({ items, activeSection, onNavigate }: NavbarProps) {
           }}
           aria-label={`${profile.name} — Home`}
         >
-          <span className={s.monogram}>{profile.monogram}</span>
+          <img
+            src={profile.portrait}
+            alt={profile.name}
+            width={34}
+            height={34}
+            className={s.monogram}
+          />
           <span className={s.brandName}>{profile.name}</span>
         </a>
 

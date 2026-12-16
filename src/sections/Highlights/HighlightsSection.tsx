@@ -98,7 +98,7 @@ export function HighlightsSection({
           <article key={item.id} className={s.card}>
             <div className={s.topRow}>
               <span className="t-meta" style={{ color: 'var(--surface-text-muted)' }}>
-                Milestone 0{idx + 1}
+                {item.date ?? `Milestone 0${idx + 1}`}
               </span>
               <span className={s.nodePulse} aria-hidden="true" />
             </div>

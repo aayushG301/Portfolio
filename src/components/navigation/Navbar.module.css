@@ -28,18 +28,12 @@
 }
 
 .monogram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background-color: var(--color-panel);
+  object-fit: cover;
   border: 1px solid var(--color-border-dark);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-ivory);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
 

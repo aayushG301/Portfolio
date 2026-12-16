@@ -49,6 +49,32 @@ export function HomeSection({
             {profile.introduction}
           </p>
 
+          {profile.currently ? (
+            <p className="t-body" style={{ color: 'var(--color-ivory)', maxWidth: '58ch' }}>
+              {profile.currently}
+            </p>
+          ) : null}
+
+          {profile.chips && profile.chips.length > 0 ? (
+            <div className={s.ctaRow} style={{ gap: 8 }}>
+              {profile.chips.map((chip) => (
+                <span
+                  key={chip}
+                  className="t-meta"
+                  style={{
+                    padding: '6px 12px',
+                    borderRadius: 999,
+                    border: '1px solid var(--color-border-dark)',
+                    backgroundColor: 'var(--color-panel)',
+                    color: 'var(--color-muted-light)',
+                  }}
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
           <div className={`${s.ctaRow} ${s.reveal} ${s.revealDelay3}`}>
             <Button
               variant="primary"
@@ -58,7 +84,7 @@ export function HomeSection({
                 onNavigate('work');
               }}
             >
-              Explore My Work
+              See my projects
               <span aria-hidden="true">→</span>
             </Button>
 

@@ -1,40 +1,105 @@
 import type { Project } from '@/types/content';
 
-/**
- * Central project registry.
- * Add a new project object here to display it automatically in Selected Work
- * and link it from the interactive Skills Capability Map.
- */
 export const projects: Project[] = [
   {
-    id: 'lms',
-    slug: 'learning-management-system',
-    title: 'Learning Management System',
-    category: 'Full-Stack Platform · MERN',
+    id: 'bulkflow',
+    slug: 'bulkflow',
+    title: 'BulkFlow',
+    category: 'Background data-processing pipeline · 2026 · Solo, end to end',
     description:
-      'A full-stack learning platform with JWT authentication, role-based authorisation, structured courses, progress tracking and course reviews.',
-    longDescription:
-      'Designed around clean backend boundaries and a feature-based modular architecture. Every domain—authentication, courses, enrolments, and reviews—is separated into dedicated models, validation layers, services, controllers and routes.',
+      'Turns messy spreadsheets into clean, enriched data in the background, with retries, progress tracking and zero timeouts.',
+    longDescription: 'Processes thousands of records without ever blocking a request.',
     status: 'completed',
+    statusNote: 'Processes thousands of records without ever blocking a request.',
     featured: true,
     visible: true,
     order: 1,
-    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'REST API'],
+    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Redis', 'BullMQ'],
     features: [
-      'JWT authentication & password hashing',
-      'Role-based authorisation middleware',
-      'Courses, sections & lessons hierarchy',
-      'Student enrolments & lesson completion tracking',
-      'Course reviews & rating aggregation',
-      'Validated REST API workflows',
+      'A queue-and-worker architecture (BullMQ on Redis): the API accepts the upload and enqueues the work, and background workers process it.',
+      'Automatic retries, so a transient failure does not lose a record.',
+      'Live progress reporting, so the user can watch a job advance instead of waiting on a request.',
+      'React interface, Express API and MongoDB for persistence.',
     ],
     problem:
-      'Learning platforms serve distinct user roles with different permissions and deeply nested course content. Without clear module boundaries, authorisation checks and business rules quickly tangle across controllers.',
+      'Processing a large spreadsheet inside the request that uploads it holds the connection open and risks timeouts. BulkFlow takes that work out of the request path entirely.',
     solution:
-      'Organised the Express backend into self-contained feature modules—each owning its Mongoose models, request validation, service logic, controllers and routes—with centralised JWT verification and role-based access control.',
-    contribution: 'Solo end-to-end architecture, backend API design, and React frontend.',
-    architecture:
-      'Feature-based Express.js + MongoDB backend paired with a React.js client. Requests pass through validation and role-based authorisation before reaching service layers.',
+      'A queue-and-worker architecture (BullMQ on Redis): the API accepts the upload and enqueues the work, and background workers process it with automatic retries and live progress reporting.',
+    engineeringDecisions: [
+      'A queue-and-worker architecture (BullMQ on Redis): the API accepts the upload and enqueues the work, and background workers process it.',
+      'Automatic retries, so a transient failure does not lose a record.',
+      'Live progress reporting, so the user can watch a job advance instead of waiting on a request.',
+      'React interface, Express API and MongoDB for persistence.',
+    ],
+    outcomes: [
+      'Requests return immediately, however large the file.',
+      'Failures are retried and progress is visible while a job runs.',
+    ],
+    demoType: 'none',
+    repositoryUrl: 'https://github.com/aayushG301/BulkFlow',
+  },
+  {
+    id: 'superpay',
+    slug: 'superpay',
+    title: 'SuperPay',
+    category: 'Simulated digital payments platform · 2026 · Solo, end to end',
+    description:
+      'A simulated digital payment platform, built as a mini payments core to practise the structure and correctness that payment systems demand.',
+    longDescription: 'A payments platform where the money is simulated and the engineering is real.',
+    status: 'completed',
+    statusNote: 'A payments platform where the money is simulated and the engineering is real.',
+    featured: true,
+    visible: true,
+    order: 2,
+    technologies: ['TypeScript', 'Next.js', 'React', 'Node.js', 'Express', 'PostgreSQL'],
+    features: [
+      'Designed before it was coded: the architecture is documented in a versioned design.md that guided the build.',
+      'A TypeScript API on Node.js and Express, with PostgreSQL as the database and the schema managed through SQL migrations.',
+      'A Next.js and React front end on top of the API.',
+      'Everything runs on simulated money, so payment flows can be exercised end to end without real-world risk.',
+    ],
+    problem:
+      'Payment systems have very little room for error: every transfer has to be accurate and traceable. SuperPay is a safe sandbox, running on simulated money, for designing and testing that core.',
+    solution:
+      'Designed in a versioned design.md first, then implemented as a TypeScript API on Node.js and Express with PostgreSQL (schema managed via SQL migrations) and a Next.js + React front end.',
+    engineeringDecisions: [
+      'Designed before it was coded: the architecture is documented in a versioned design.md that guided the build.',
+      'A TypeScript API on Node.js and Express, with PostgreSQL as the database and the schema managed through SQL migrations.',
+      'A Next.js and React front end on top of the API.',
+      'Everything runs on simulated money, so payment flows can be exercised end to end without real-world risk.',
+    ],
+    outcomes: [
+      'A working mini payments core with a web interface, built on simulated money.',
+      'A clear example of planning a system on paper first, then implementing it in TypeScript and PostgreSQL.',
+    ],
+    demoType: 'none',
+    repositoryUrl: 'https://github.com/aayushG301/SuperPay',
+  },
+  {
+    id: 'okla',
+    slug: 'okla',
+    title: 'Okla',
+    category: 'Learning management system · 2026 · Solo, end to end',
+    description:
+      'A production-grade LMS where the permission model is as rigorous as the UI: three roles, one authorization system, zero shortcuts.',
+    longDescription: 'Every course is a path, not a page.',
+    status: 'completed',
+    statusNote: 'Every course is a path, not a page.',
+    featured: true,
+    visible: true,
+    order: 3,
+    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'Zod'],
+    features: [
+      'Role-based authorization enforced in one place rather than inside individual controllers: three roles, one authorization system.',
+      'JWT authentication with password hashing, and requests validated at the edge with Zod.',
+      'A full course model: courses, sections and lessons, with student enrollment, lesson completion and progress tracking.',
+      'Reviews with rating aggregation.',
+      'Feature-based backend modules, each with its own models, validation, services, controllers and routes.',
+    ],
+    problem:
+      'A learning platform serves several kinds of users with very different powers. Without one clear permission model, access rules scatter across the codebase and become hard to trust.',
+    solution:
+      'Role-based authorization enforced in one place rather than inside individual controllers, JWT authentication with password hashing, Zod edge validation, and feature-based backend modules.',
     architectureModules: [
       {
         id: 'auth',
@@ -44,7 +109,7 @@ export const projects: Project[] = [
         responsibilities: [
           'JWT token issuance & verification',
           'Password hashing before persistence',
-          'Role-based authorisation guards',
+          'Centralised role-based authorisation guards',
         ],
         endpoints: ['POST /api/auth/register', 'POST /api/auth/login', 'GET /api/auth/me'],
         files: ['auth.routes.js', 'auth.controller.js', 'auth.service.js', 'auth.middleware.js'],
@@ -57,7 +122,7 @@ export const projects: Project[] = [
         responsibilities: [
           'Course creation & metadata management',
           'Ordered sections & lesson hierarchies',
-          'Input validation at route boundaries',
+          'Zod validation at route boundaries',
         ],
         endpoints: ['GET /api/courses', 'POST /api/courses', 'POST /api/courses/:id/sections'],
         files: ['course.model.js', 'section.model.js', 'lesson.model.js', 'course.service.js'],
@@ -66,14 +131,14 @@ export const projects: Project[] = [
         id: 'progress',
         title: 'Learning Progress',
         layer: 'progress',
-        summary: 'Tracks student enrolments, lesson completions and overall course progress.',
+        summary: 'Tracks student enrollments, lesson completions and overall course progress.',
         responsibilities: [
-          'Enrolment state management',
+          'Enrollment state management',
           'Per-lesson completion recording',
           'Computed completion percentage',
         ],
-        endpoints: ['POST /api/enrolments', 'PATCH /api/progress/complete', 'GET /api/enrolments/me'],
-        files: ['enrolment.model.js', 'enrolment.service.js', 'progress.controller.js'],
+        endpoints: ['POST /api/enrollments', 'PATCH /api/progress/complete', 'GET /api/enrollments/me'],
+        files: ['enrollment.model.js', 'enrollment.service.js', 'progress.controller.js'],
       },
       {
         id: 'reviews',
@@ -90,141 +155,52 @@ export const projects: Project[] = [
       },
     ],
     engineeringDecisions: [
-      'Separated controllers from services so HTTP concerns stay decoupled from business logic.',
-      'Enforced validation layers before controller execution to reject malformed payloads early.',
-      'Structured feature directories instead of global type-only folders for easier maintenance.',
-    ],
-    challenges: [
-      'Keeping progress percentages consistent when lessons are added or updated.',
-      'Preventing duplicate enrolments and ensuring only enrolled students can submit reviews.',
+      'Role-based authorization enforced in one place rather than inside individual controllers: three roles, one authorization system.',
+      'JWT authentication with password hashing, and requests validated at the edge with Zod.',
+      'Feature-based backend modules, each with its own models, validation, services, controllers and routes.',
     ],
     outcomes: [
-      'Complete REST API covering authentication, courses, sections, lessons, enrolments, progress and reviews.',
-      'Modular backend structure ready for independent feature evolution.',
+      'A complete LMS backend covering authentication, course management, enrollments, progress tracking and reviews.',
+      'Self-contained feature modules, so a change in one feature stays in that feature.',
     ],
     demoType: 'lms-architecture',
-    coverImage: '/images/projects/lms/cover.webp',
+    repositoryUrl: 'https://github.com/aayushG301/Okla',
   },
   {
-    id: 'game-of-life',
-    slug: 'conways-game-of-life',
-    title: "Conway's Game of Life",
-    category: 'Interactive Simulation · Cellular Automaton',
+    id: 'veap',
+    slug: 'veap',
+    title: 'VEAP',
+    category: 'Verified Emergency Access Protocol · 2026 · Full-stack build',
     description:
-      "An interactive implementation of Conway's cellular automaton featuring a 30 × 30 grid, live cell toggling, generation stepping, randomisation and adjustable simulation speed.",
-    longDescription:
-      'Currently in active development. Explores deterministic state transitions, grid rendering performance, and intuitive simulation controls on a 30 × 30 cellular lattice.',
-    status: 'in-progress',
-    statusNote: 'In active development — interactive 30 × 30 simulation prototype embedded below.',
+      "A QR-based emergency health ID. Responders scan a code to reach a patient's critical medical information, and three access levels decide who sees what.",
+    longDescription: 'Emergency medical access, one QR scan away.',
+    status: 'Hackathon',
+    statusNote: 'Emergency medical access, one QR scan away.',
     featured: true,
-    visible: true,
-    order: 2,
-    technologies: ['React.js', 'JavaScript', 'HTML5', 'CSS3'],
-    features: [
-      'Interactive 30 × 30 cellular grid',
-      'Click or drag to activate & deactivate cells',
-      'Start / Pause simulation loop',
-      'Single-generation Step forward',
-      'Randomise & Reset board states',
-      'Adjustable tick speed & live generation counter',
-    ],
-    problem:
-      'Demonstrating emergent behaviour from simple local rules requires responsive grid interaction, clear generation state, and zero-jank frame updates.',
-    solution:
-      'Built a clean next-generation state transition engine evaluating all 8 neighbours per cell simultaneously, paired with an interactive 30 × 30 grid and deterministic controls.',
-    contribution: 'Solo design and implementation.',
-    engineeringDecisions: [
-      'Computed next-state buffers immutably so neighbour counts read strictly from the current generation.',
-      'Bounded grid dimensions (30 × 30) for immediate readability across desktop and mobile viewports.',
-    ],
-    demoType: 'game-of-life',
-    coverImage: '/images/projects/game-of-life/cover.webp',
-  },
-  {
-    id: 'flagfilter',
-    slug: 'flagfilter-open-source',
-    title: 'Flagfilter Open-Source Contribution',
-    category: 'Open Source · Pull Request #236',
-    description:
-      'Contributed PR #236 ("Add dimensions to language flag images") to matalve/flagfilter, adding explicit width and height attributes to dynamically generated flag markup.',
-    longDescription:
-      'Identified and resolved missing explicit image dimensions on dynamically rendered language flag icons while preserving original aspect ratios and existing image endpoints.',
-    status: 'completed',
-    statusNote: 'Pull Request #236 submitted to matalve/flagfilter.',
-    featured: true,
-    visible: true,
-    order: 3,
-    technologies: ['JavaScript', 'HTML5', 'Git', 'GitHub'],
-    features: [
-      'Added language flag dimensions in js/i18n.js',
-      'Imported dimensions into js/language-picker.js',
-      'Added explicit width and height attributes to generated <img> markup',
-      'Preserved image proportions and existing image endpoints',
-    ],
-    problem:
-      'Dynamically generated language flag <img> elements lacked explicit width and height attributes, preventing browsers from reserving layout space before images decoded.',
-    solution:
-      'Defined explicit flag dimensions in js/i18n.js, imported them in js/language-picker.js, and injected width and height attributes into the generated flag image markup without altering endpoints or proportions.',
-    contribution: 'Authored and submitted Pull Request #236 ("Add dimensions to language flag images").',
-    engineeringDecisions: [
-      'Centralised dimension metadata in js/i18n.js rather than hardcoding magic numbers in DOM templates.',
-      'Preserved existing image endpoints and aspect ratios to avoid visual regressions.',
-    ],
-    outcomes: [
-      'Targeted, minimal diff across js/i18n.js and js/language-picker.js.',
-      'Explicit intrinsic dimensions supplied on every generated flag image.',
-    ],
-    demoType: 'flagfilter-diff',
-    coverImage: '/images/projects/flagfilter/cover.webp',
-    repositoryUrl: 'https://github.com/matalve/flagfilter',
-    contributionUrl: 'https://github.com/matalve/flagfilter/pull/236',
-  },
-  {
-    id: 'flash-sale',
-    slug: 'flash-sale-platform',
-    title: 'Flash Sale Frontend Platform',
-    category: 'Frontend Storefront · E-Commerce UI',
-    description:
-      'A responsive flash-sale storefront featuring live countdown timers, promotional banners, product displays and reusable React components.',
-    longDescription:
-      'Built with reusable React components to present time-sensitive promotional drops, clean product cards, and responsive layouts across screen sizes.',
-    status: 'completed',
-    featured: false,
     visible: true,
     order: 4,
-    technologies: ['React.js', 'JavaScript', 'HTML5', 'CSS3'],
+    technologies: ['React', 'Vite', 'TypeScript', 'Node.js', 'Express', 'MongoDB'],
     features: [
-      'Responsive storefront layout',
-      'Live countdown timers',
-      'Promotional hero banners',
-      'Reusable product display cards',
-      'Interactive category filtering & quick preview',
+      'Three access levels, so the more sensitive the information, the stronger the verification.',
+      'Level 2 adds OTP verification. Level 3 sits behind simulated hospital IDs in the demo, so the most sensitive record is visibly protected.',
+      'An Express and TypeScript API on MongoDB, with a React and Vite front end.',
+      'A FastAPI service for machine-learning features is planned but not part of the live demo.',
     ],
     problem:
-      'Time-limited storefronts need clear visual hierarchy so shoppers immediately see remaining sale time, pricing, and product availability without clutter.',
+      "In an emergency, responders need a patient's critical details immediately. But medical data is private: open access is unsafe, and locked-down access is too slow.",
     solution:
-      'Composed modular React components for countdown banners, product grids, and interactive filtering with responsive CSS layout rules.',
-    contribution: 'Frontend architecture, component design, and responsive styling.',
-    demoType: 'flash-sale-preview',
-    coverImage: '/images/projects/flash-sale/cover.webp',
-  },
-  {
-    id: 'dsa-tracker',
-    slug: 'dsa-problem-tracker',
-    title: 'DSA Problem Tracker',
-    category: 'Team Mini-Project (4 Members)',
-    description:
-      'A collaborative mini-project developed by a 4-member team to organise and track Data Structures and Algorithms practice.',
-    longDescription:
-      'Developed as a 4-member team mini-project. Currently hidden in the portfolio configuration pending verification of individual module contributions.',
-    status: 'completed',
-    featured: false,
-    /** Disabled in content configuration until individual contributions are verified. */
-    visible: false,
-    order: 5,
-    technologies: ['Java', 'JavaScript', 'HTML5', 'CSS3'],
-    features: ['Collaborative 4-member team project'],
-    contribution: 'Team project (4 members) — individual contribution breakdown pending verification.',
+      'Three tiered access levels (open emergency summary, OTP-verified Level 2, and simulated hospital-ID-gated Level 3) served by an Express + TypeScript API on MongoDB with a React + Vite front end.',
+    engineeringDecisions: [
+      'Three access levels, so the more sensitive the information, the stronger the verification.',
+      'Level 2 adds OTP verification. Level 3 sits behind simulated hospital IDs in the demo, so the most sensitive record is visibly protected.',
+      'An Express and TypeScript API on MongoDB, with a React and Vite front end.',
+      'A FastAPI service for machine-learning features is planned but not part of the live demo.',
+    ],
+    outcomes: [
+      'A hackathon prototype of the full flow, from QR scan to the protected medical record.',
+      'An access model where speed and privacy are balanced by design, not by chance.',
+    ],
     demoType: 'none',
+    repositoryUrl: 'https://github.com/aayushG301/VEAP',
   },
 ];
