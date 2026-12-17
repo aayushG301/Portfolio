@@ -22,13 +22,14 @@ export const about: AboutContent = {
       text: 'Input is checked where it enters the system, not sprinkled through the code.',
     },
   ],
-  exploring: ['System Design', 'Distributed Systems', 'Docker & CI/CD', 'AWS'],
+  exploring: ['System Design', 'Distributed Systems', 'AWS'],
   interests: [
     'Software Development',
     'Full-Stack Development',
     'UI/UX Exploration',
     'Cricket',
     'Table Tennis',
+    'Writing'
   ],
   annotations: [
     { label: 'Focus', value: 'Full-Stack & Backend Engineering' },

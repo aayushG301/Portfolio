@@ -35,7 +35,42 @@ export const projects: Project[] = [
       'Requests return immediately, however large the file.',
       'Failures are retried and progress is visible while a job runs.',
     ],
-    demoType: 'none',
+    demoType: 'lms-architecture',
+    architectureModules: [
+      {
+        id: 'upload-api',
+        title: 'Upload & Enqueue API',
+        layer: 'domain',
+        summary: 'Accepts spreadsheet uploads and enqueues jobs without blocking the HTTP request.',
+        responsibilities: [
+          'Validates incoming spreadsheet uploads',
+          'Enqueues background jobs onto BullMQ',
+          'Returns immediate job acknowledgement to the client',
+        ],
+      },
+      {
+        id: 'queue-workers',
+        title: 'BullMQ Workers & Retries',
+        layer: 'infrastructure',
+        summary: 'Processes thousands of records asynchronously on Redis with automatic retries.',
+        responsibilities: [
+          'Executes record parsing and enrichment off the request path',
+          'Retries transient failures automatically without losing records',
+          'Isolates heavy processing from API responsiveness',
+        ],
+      },
+      {
+        id: 'progress-persistence',
+        title: 'Progress & Persistence',
+        layer: 'progress',
+        summary: 'Tracks live job advancement and persists enriched data in MongoDB.',
+        responsibilities: [
+          'Publishes live progress updates for active jobs',
+          'Persists cleaned and enriched records in MongoDB',
+          'Surfaces job status to the React interface',
+        ],
+      },
+    ],
     repositoryUrl: 'https://github.com/aayushG301/BulkFlow',
   },
   {
@@ -72,7 +107,42 @@ export const projects: Project[] = [
       'A working mini payments core with a web interface, built on simulated money.',
       'A clear example of planning a system on paper first, then implementing it in TypeScript and PostgreSQL.',
     ],
-    demoType: 'none',
+    demoType: 'lms-architecture',
+    architectureModules: [
+      {
+        id: 'design-spec',
+        title: 'Architecture & Design Spec',
+        layer: 'infrastructure',
+        summary: 'Versioned design.md specification that guided the system before implementation.',
+        responsibilities: [
+          'Documents core payment flows and invariants upfront',
+          'Defines traceable transfer states on simulated money',
+          'Aligns API contracts with database schema design',
+        ],
+      },
+      {
+        id: 'payments-api',
+        title: 'TypeScript Payments API',
+        layer: 'domain',
+        summary: 'Node.js and Express API enforcing structured, traceable simulated transfers.',
+        responsibilities: [
+          'Handles simulated payment and transfer workflows',
+          'Enforces type-safe request and response contracts',
+          'Keeps transfer operations traceable end to end',
+        ],
+      },
+      {
+        id: 'postgres-migrations',
+        title: 'PostgreSQL & SQL Migrations',
+        layer: 'progress',
+        summary: 'Relational persistence layer with schema managed through SQL migrations.',
+        responsibilities: [
+          'Manages schema evolution via versioned SQL migrations',
+          'Stores account balances and transfer records',
+          'Supports the Next.js and React front end',
+        ],
+      },
+    ],
     repositoryUrl: 'https://github.com/aayushG301/SuperPay',
   },
   {
@@ -164,6 +234,7 @@ export const projects: Project[] = [
       'Self-contained feature modules, so a change in one feature stays in that feature.',
     ],
     demoType: 'lms-architecture',
+    demoUrl: 'https://okla-lms.netlify.app/',
     repositoryUrl: 'https://github.com/aayushG301/Okla',
   },
   {
@@ -200,7 +271,42 @@ export const projects: Project[] = [
       'A hackathon prototype of the full flow, from QR scan to the protected medical record.',
       'An access model where speed and privacy are balanced by design, not by chance.',
     ],
-    demoType: 'none',
+    demoType: 'lms-architecture',
+    architectureModules: [
+      {
+        id: 'qr-level-1',
+        title: 'QR Scan & Level 1 Access',
+        layer: 'domain',
+        summary: 'Immediate emergency health ID entry point via QR scan for responders.',
+        responsibilities: [
+          'Provides instant access to critical baseline medical info',
+          'Routes responders from QR scan to tiered verification',
+          'Built with React and Vite for fast mobile rendering',
+        ],
+      },
+      {
+        id: 'otp-level-2',
+        title: 'Level 2 · OTP Verification',
+        layer: 'auth',
+        summary: 'Adds OTP verification before revealing more sensitive medical details.',
+        responsibilities: [
+          'Gates intermediate medical records behind OTP checks',
+          'Balances emergency speed with patient privacy',
+          'Enforced by the Express and TypeScript API',
+        ],
+      },
+      {
+        id: 'hospital-level-3',
+        title: 'Level 3 · Hospital ID Gate',
+        layer: 'infrastructure',
+        summary: 'Protects the most sensitive records behind simulated hospital IDs in the demo.',
+        responsibilities: [
+          'Restricts highest-sensitivity records to verified hospital IDs',
+          'Persists emergency health profiles in MongoDB',
+          'Separates planned FastAPI ML features from the live demo',
+        ],
+      },
+    ],
     repositoryUrl: 'https://github.com/aayushG301/VEAP',
   },
 ];
